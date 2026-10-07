@@ -1,28 +1,26 @@
 // Debounce: Network request rate limit karne ke liye.
-
 // Cleanup Flag (cancelled): Race condition/stale data bug se bachne ke liye.
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import useDebounce from "../CustomeHooks/useDebounce";
 
-const AutoSearch = () => {
+const Search = () => {
   const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [isLoding, setLoading] = useState(false);
   const [search, setSearch] = useState("");
 
-  // 1. Value aur delay dono bhej rahe hain
-  const debouncedSearch = useDebounce(search, 500);
+  const debounceSearch = useDebounce(search, 500);
 
   useEffect(() => {
-    //empty input handling : space ya empty text par api call. nhi hogi
-    if (!debouncedSearch) {
+     //empty input handling : space ya empty text par api call. nhi hogi
+    if (!debounceSearch.trim()) {
       setData([]);
       return;
     }
 
     let isCancelled = false;
 
-    const getAllData = async (query) => {
+    const getAlldata = async (query) => {
       try {
         setLoading(true);
         const url = `https://dummyjson.com/products/search?q=${query}`;
@@ -31,10 +29,11 @@ const AutoSearch = () => {
 
         if (!isCancelled) {
           setData(result.products || []);
+          console.log("kaha h data ", result.products);
         }
       } catch (error) {
         if (!isCancelled) {
-          console.log("Fetch Error:", error);
+          console.log("error", error);
         }
       } finally {
         if (!isCancelled) {
@@ -42,34 +41,33 @@ const AutoSearch = () => {
         }
       }
     };
-    getAllData(debouncedSearch);
+
+    getAlldata(debounceSearch);
 
     return () => {
       isCancelled = true;
     };
-  }, [debouncedSearch]);
-
-  const handleChange = (e) => {
-    setSearch(e.target.value);
-  };
+  }, [debounceSearch]);
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h3>Search Component</h3>
-      <input
-        type="text"
-        placeholder="Search products..."
-        value={search}
-        onChange={handleChange}
-      />
+    <>
+      <div>Search</div>;
+      <div>
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-      {loading && <p>Loading...</p>}
-
-      {!loading && data.map((item) => <p key={item.id}>{item.title}</p>)}
-
-      {!loading && data.length === 0 && <p>No products found</p>}
-    </div>
+        {isLoding && <p>...Loading</p>}
+        {!isLoding &&
+          data.map((item) => {
+            return <div>{item.title}</div>;
+          })}
+        {!isLoding && data.length === 0 && <p>No products found</p>}
+      </div>
+    </>
   );
 };
 
-export default AutoSearch;
+export default Search;
