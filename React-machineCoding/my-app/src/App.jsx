@@ -1,24 +1,37 @@
 import "./App.css";
 import FetchQuery from "./Components/fetchQuery";
+import { useTheme } from "./Theme";
 // import InfiniteScroll from './Components/InfiniteScroll'
 // import Search from './Components/Search'
 // import TodoApp from './Components/Todo'
 // import Todo from "./Components/Todo"
 // import CheckboxGroup from './Components/checkbox'
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+// import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-const queryClinet = new QueryClient();
+// const queryClient = new QueryClient();
 
 function App() {
+  const { theme, ThemeToggle} = useTheme();
   return (
     <>
+    <div
+      style={{
+        backgroundColor: theme === 'light' ? '#ffffff' : '#222222',
+        color: theme === 'light' ? '#000000' : '#ffffff',
+        minHeight: '100vh',
+        padding: 24,
+      }}
+    >
+      <h1>Theme: {theme}</h1>
+      <button onClick={ThemeToggle}>Switch Theme</button>
+    </div>
       {/* <CheckboxGroup/> */}
       {/* <Search/> */}
       {/* <TodoApp/> */}
       {/* <InfiniteScroll/> */}
-      <QueryClientProvider client={queryClinet}>
+      {/* <QueryClientProvider client={queryClient}>
         <FetchQuery />
-      </QueryClientProvider>
+      </QueryClientProvider> */}
     </>
   );
 }
