@@ -1,4 +1,5 @@
 import "./App.css";
+import Addtask from "./Components/Crud/Addtask";
 import FetchQuery from "./Components/fetchQuery";
 import { useTheme } from "./Theme";
 // import InfiniteScroll from './Components/InfiniteScroll'
@@ -11,10 +12,10 @@ import { useTheme } from "./Theme";
 // const queryClient = new QueryClient();
 
 function App() {
-  const { theme, ThemeToggle} = useTheme();
+  // const { theme, ThemeToggle} = useTheme();
   return (
     <>
-    <div
+    {/* <div
       style={{
         backgroundColor: theme === 'light' ? '#ffffff' : '#222222',
         color: theme === 'light' ? '#000000' : '#ffffff',
@@ -24,7 +25,7 @@ function App() {
     >
       <h1>Theme: {theme}</h1>
       <button onClick={ThemeToggle}>Switch Theme</button>
-    </div>
+    </div> */}
       {/* <CheckboxGroup/> */}
       {/* <Search/> */}
       {/* <TodoApp/> */}
@@ -32,6 +33,7 @@ function App() {
       {/* <QueryClientProvider client={queryClient}>
         <FetchQuery />
       </QueryClientProvider> */}
+      <Addtask/>
     </>
   );
 }
