@@ -1,5 +1,6 @@
 import "./App.css";
 import Addtask from "./Components/Crud/Addtask";
+import ProductList from "./Components/CustomeHook/ProductList";
 import FetchQuery from "./Components/fetchQuery";
 import { useTheme } from "./Theme";
 // import InfiniteScroll from './Components/InfiniteScroll'
@@ -33,7 +34,8 @@ function App() {
       {/* <QueryClientProvider client={queryClient}>
         <FetchQuery />
       </QueryClientProvider> */}
-      <Addtask/>
+      {/* <Addtask/> */}
+      <ProductList/>
     </>
   );
 }
