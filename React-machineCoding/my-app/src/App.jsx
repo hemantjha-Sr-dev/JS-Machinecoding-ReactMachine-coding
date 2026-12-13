@@ -3,7 +3,10 @@ import Addtask from "./Components/Crud/Addtask";
 import Productform from "./Components/CustomeHook/Productform";
 import ProductList from "./Components/CustomeHook/ProductList";
 import FetchQuery from "./Components/fetchQuery";
+import CheckList from "./MachineCodingHighLevel/CheckList";
+import TodoApp from "./MachineCodingHighLevel/CrudReducer";
 import { useTheme } from "./Theme";
+// import Productreduc from "./MachineCodingHighLevel/Productreduc";
 // import InfiniteScroll from './Components/InfiniteScroll'
 // import Search from './Components/Search'
 // import TodoApp from './Components/Todo'
@@ -37,7 +40,11 @@ function App() {
       </QueryClientProvider> */}
       {/* <Addtask/> */}
       {/* <ProductList/> */}
-      <Productform/>
+      {/* <Productform/>
+       */}
+       {/* <Productreduc/> */}
+       {/* <CheckList/> */}
+        <TodoApp/>
     </>
   );
 }
