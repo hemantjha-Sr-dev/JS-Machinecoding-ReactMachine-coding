@@ -5,6 +5,7 @@ import ProductList from "./Components/CustomeHook/ProductList";
 import FetchQuery from "./Components/fetchQuery";
 import CheckList from "./MachineCodingHighLevel/CheckList";
 import TodoApp from "./MachineCodingHighLevel/CrudReducer";
+import Search from "./SystemDesign/Coding/AutoCompelete/Search";
 import { useTheme } from "./Theme";
 // import Productreduc from "./MachineCodingHighLevel/Productreduc";
 // import InfiniteScroll from './Components/InfiniteScroll'
@@ -20,7 +21,7 @@ function App() {
   // const { theme, ThemeToggle} = useTheme();
   return (
     <>
-    {/* <div
+      {/* <div
       style={{
         backgroundColor: theme === 'light' ? '#ffffff' : '#222222',
         color: theme === 'light' ? '#000000' : '#ffffff',
@@ -42,9 +43,10 @@ function App() {
       {/* <ProductList/> */}
       {/* <Productform/>
        */}
-       {/* <Productreduc/> */}
-       {/* <CheckList/> */}
-        <TodoApp/>
+      {/* <Productreduc/> */}
+      {/* <CheckList/> */}
+      {/* <TodoApp/> */}
+      <Search />
     </>
   );
 }
